@@ -5,7 +5,7 @@ const router = express.Router();
 // Get member data for dashboard
 router.get('/:id', async (req, res) => {
   try {
-    const member = await Member.findOne({ memberId: req.params.id }); // Changed to memberId
+    const member = await Member.findOne({ memberId: req.params.id });
     if (!member) return res.status(404).json({ error: 'Member not found' });
     res.json(member);
   } catch (err) {
@@ -49,7 +49,7 @@ router.post('/attendance/:id', async (req, res) => {
     const member = await Member.findOne({ memberId: req.params.id });
     if (!member) return res.status(404).json({ error: 'Member not found' });
     member.attendance.push({ eventId: req.body.eventId, date: new Date() });
-    member.points += 50; // Auto-award 50 points
+    member.points += 50;
     if (member.points > 900) member.level = 'G';
     else if (member.points > 600) member.level = 'Silver';
     else if (member.points > 300) member.level = 'Bronze';
