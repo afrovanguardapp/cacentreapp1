@@ -13,7 +13,7 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log('Error: ' + err));
 
 app.use('/api/members', require('./routes/members'));
-
 app.use('/api/import', require('./routes/import'));
+app.use('/api/pdf', require('./routes/pdf'));
 
 app.listen(process.env.PORT, () => console.log('Server running on port ' + process.env.PORT));
